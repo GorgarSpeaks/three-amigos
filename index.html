@@ -249,7 +249,7 @@
 <header>
   <h1>🎤 Three <span>Amigos</span> — Set List Creator</h1>
   <div class="header-right">
-    <div class="version-badge">v<span>1.50</span> &nbsp;·&nbsp; Dec 4, 2026</div>
+    <div class="version-badge">v<span>1.51</span> &nbsp;·&nbsp; Dec 4, 2026</div>
     <div class="performer-pills">
       <span class="pill albert">Albert</span>
       <span class="pill jim">Jim</span>
@@ -913,6 +913,7 @@ const songs = [
   { title: "Summer Nights", artist: "John Travolta & Olivia Newton-John", performer: "Duet", performerDetail: "Shane & Catherine", genre: "Pop", decade: "70s", timesPerformed: 1, duration: 215, bpm: 124, karaokeProvider: "Sing King Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=EVNFbhrJC-o" },
   { title: "Happy Birthday (Acapella)", artist: "Traditional", performer: "Duet", performerDetail: "Group", genre: "Traditional", decade: "", timesPerformed: 1, duration: 20, bpm: null, karaokeProvider: null, karaokeUrl: null },
   { title: "Peace on Earth / Little Drummer Boy", artist: "Bing Crosby & David Bowie", performer: "Duet", performerDetail: "Shane & Albert", genre: "Christmas", decade: "70s", timesPerformed: 0, duration: 168, bpm: null, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=-kAt26caYMw" },
+  { title: "Mamas Don't Let Your Babies Grow Up to Be Cowboys", artist: "Waylon Jennings & Willie Nelson", performer: "Duet", performerDetail: "All Three", genre: "Country", decade: "70s", timesPerformed: 0, duration: 187, bpm: null, startOffset: 9, karaokeProvider: "Zoom", karaokeUrl: "https://www.youtube.com/watch?v=zAfY8Yn-xrc" },
 ];
 
 // De-duplicate (remove the accidental duplicate "In the Summertime" added as placeholder)
@@ -1986,6 +1987,7 @@ const durationData = {
   "Mary, Did You Know?": 214,
   "It's the Most Wonderful Time of the Year": 159,
   "I Just Want to Dance With You": 209,
+  "Mamas Don't Let Your Babies Grow Up to Be Cowboys": 187,
 };
 uniqueSongs.forEach(s => {
   if (durationData[s.title]) s.duration = durationData[s.title];
@@ -2066,6 +2068,7 @@ const bpmData = {
   "Mary, Did You Know?": 95,
   "It's the Most Wonderful Time of the Year": 204,
   "I Just Want to Dance With You": 114,
+  "Mamas Don't Let Your Babies Grow Up to Be Cowboys": 94,
 };
 uniqueSongs.forEach(s => {
   if (bpmData[s.title]) s.bpm = bpmData[s.title];
