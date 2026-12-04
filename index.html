@@ -249,7 +249,7 @@
 <header>
   <h1>🎤 Three <span>Amigos</span> — Set List Creator</h1>
   <div class="header-right">
-    <div class="version-badge">v<span>1.51</span> &nbsp;·&nbsp; Dec 4, 2026</div>
+    <div class="version-badge">v<span>1.52</span> &nbsp;·&nbsp; Dec 4, 2026</div>
     <div class="performer-pills">
       <span class="pill albert">Albert</span>
       <span class="pill jim">Jim</span>
@@ -877,6 +877,7 @@ const songs = [
   { title: "Candle in the Wind", artist: "Elton John", performer: "Shane", genre: "Pop", decade: "70s", timesPerformed: 0, duration: 232, bpm: 126, karaokeProvider: "Stingray Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=uM7J98XFcaI" },
   { title: "The One I Love", artist: "R.E.M.", performer: "Albert", genre: "Rock", decade: "80s", timesPerformed: 1, duration: 216, bpm: 128, startOffset: 5, karaokeProvider: "KaraokeOnVEVO", karaokeUrl: "https://www.youtube.com/watch?v=OxsK-QqVjuM" },
   { title: "Here Comes Santa Claus", artist: "Elvis Presley", performer: "Albert", genre: "Christmas", decade: "50s", timesPerformed: 0, duration: 129, bpm: null, startOffset: 9, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=14o3FlcRO4E" },
+  { title: "Trouble / Guitar Man", artist: "Elvis Presley", performer: "Albert", genre: "Classic Rock", decade: "60s", timesPerformed: 0, duration: 221, bpm: null, startOffset: 13, karaokeProvider: "sonnyboline", karaokeUrl: "https://www.youtube.com/watch?v=yK0hy3bv7w8" },
   { title: "Love Grows (Where My Rosemary Goes)", artist: "Edison Lighthouse", performer: "Shane", genre: "Pop", decade: "70s", timesPerformed: 0, duration: 180, bpm: 120, startOffset: 6, karaokeProvider: null, karaokeUrl: "https://www.youtube.com/watch?v=Md_yxOqKYSk" },
 
   { title: "If I Had a Million Dollars", artist: "Barenaked Ladies", performer: "Duet", performerDetail: "Shane & Albert", genre: "Alternative", decade: "90s", timesPerformed: 5, duration: 265, bpm: null, karaokeProvider: "Party Tyme Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=OW_mkZF-RQQ" },
@@ -1988,6 +1989,7 @@ const durationData = {
   "It's the Most Wonderful Time of the Year": 159,
   "I Just Want to Dance With You": 209,
   "Mamas Don't Let Your Babies Grow Up to Be Cowboys": 187,
+  "Trouble / Guitar Man": 221,
 };
 uniqueSongs.forEach(s => {
   if (durationData[s.title]) s.duration = durationData[s.title];
@@ -2069,6 +2071,7 @@ const bpmData = {
   "It's the Most Wonderful Time of the Year": 204,
   "I Just Want to Dance With You": 114,
   "Mamas Don't Let Your Babies Grow Up to Be Cowboys": 94,
+  "Trouble / Guitar Man": 111,
 };
 uniqueSongs.forEach(s => {
   if (bpmData[s.title]) s.bpm = bpmData[s.title];
