@@ -249,7 +249,7 @@
 <header>
   <h1>🎤 Three <span>Amigos</span> — Set List Creator</h1>
   <div class="header-right">
-    <div class="version-badge">v<span>1.47</span> &nbsp;·&nbsp; Dec 4, 2026</div>
+    <div class="version-badge">v<span>1.48</span> &nbsp;·&nbsp; Dec 4, 2026</div>
     <div class="performer-pills">
       <span class="pill albert">Albert</span>
       <span class="pill jim">Jim</span>
@@ -894,6 +894,7 @@ const songs = [
   { title: "Dumas Walker", artist: "The Kentucky Headhunters", performer: "Jim", genre: "Country", decade: "90s", timesPerformed: 0, duration: 187, bpm: null, startOffset: 10, karaokeProvider: "Party Tyme Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=wbErdnwAzxs" },
   { title: "Baby Likes to Rock It", artist: "The Tractors", performer: "Jim", genre: "Country", decade: "90s", timesPerformed: 0, duration: 234, bpm: null, startOffset: 2, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=s7aO1LUXYMk" },
   { title: "Let It Be Christmas", artist: "Alan Jackson", performer: "Jim", genre: "Christmas", decade: "00s", timesPerformed: 0, duration: 265, bpm: null, startOffset: 6, karaokeProvider: "Sound Choice", karaokeUrl: "https://www.youtube.com/watch?v=ywS4XPqfLNk" },
+  { title: "Mary, Did You Know?", artist: "Helen Cornelius", performer: "Jim", genre: "Christmas", decade: "90s", timesPerformed: 0, duration: 214, bpm: null, karaokeProvider: "Keith Fletcher", karaokeUrl: "https://www.youtube.com/watch?v=5fcEIPuJJlE" },
   { title: "My Own Backyard", artist: "Burton Cummings", performer: "Shane", genre: "Classic Rock", decade: "70s", timesPerformed: 0, duration: 220, bpm: null, karaokeProvider: null, karaokeUrl: null },
   { title: "Let It Snow", artist: "Dean Martin", performer: "Shane", genre: "Christmas", decade: "50s", timesPerformed: 0, duration: 122, bpm: null, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=a3LH9zet3LI" },
   { title: "Luckenbach, Texas", artist: "Waylon Jennings", performer: "Shane", genre: "Country", decade: "70s", timesPerformed: 0, duration: 208, bpm: null, startOffset: 11, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=0tLUtKa75Hg" },
@@ -1980,6 +1981,7 @@ const durationData = {
   // Dec 4, 2026
   "Here Comes Santa Claus": 129, "Dumas Walker": 187, "Baby Likes to Rock It": 234, "Let It Snow": 122, "Luckenbach, Texas": 208, "Peace on Earth / Little Drummer Boy": 168,
   "Let It Be Christmas": 265,
+  "Mary, Did You Know?": 214,
 };
 uniqueSongs.forEach(s => {
   if (durationData[s.title]) s.duration = durationData[s.title];
@@ -2057,6 +2059,7 @@ const bpmData = {
   // Dec 4, 2026
   "Here Comes Santa Claus": 158, "Dumas Walker": 140, "Baby Likes to Rock It": 160, "Let It Snow": 134, "Luckenbach, Texas": 103, "Peace on Earth / Little Drummer Boy": 72,
   "Let It Be Christmas": 65,
+  "Mary, Did You Know?": 95,
 };
 uniqueSongs.forEach(s => {
   if (bpmData[s.title]) s.bpm = bpmData[s.title];
