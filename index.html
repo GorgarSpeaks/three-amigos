@@ -249,7 +249,7 @@
 <header>
   <h1>🎤 Three <span>Amigos</span> — Set List Creator</h1>
   <div class="header-right">
-    <div class="version-badge">v<span>1.49</span> &nbsp;·&nbsp; Dec 4, 2026</div>
+    <div class="version-badge">v<span>1.50</span> &nbsp;·&nbsp; Dec 4, 2026</div>
     <div class="performer-pills">
       <span class="pill albert">Albert</span>
       <span class="pill jim">Jim</span>
@@ -899,6 +899,7 @@ const songs = [
   { title: "Let It Snow", artist: "Dean Martin", performer: "Shane", genre: "Christmas", decade: "50s", timesPerformed: 0, duration: 122, bpm: null, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=a3LH9zet3LI" },
   { title: "Luckenbach, Texas", artist: "Waylon Jennings", performer: "Shane", genre: "Country", decade: "70s", timesPerformed: 0, duration: 208, bpm: null, startOffset: 11, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=0tLUtKa75Hg" },
   { title: "It's the Most Wonderful Time of the Year", artist: "Andy Williams", performer: "Shane", genre: "Christmas", decade: "60s", timesPerformed: 0, duration: 159, bpm: null, startOffset: 4, karaokeProvider: "Zoom", karaokeUrl: "https://www.youtube.com/watch?v=N3V0uBU8BfM" },
+  { title: "I Just Want to Dance With You", artist: "George Strait", performer: "Shane", genre: "Country", decade: "90s", timesPerformed: 0, duration: 209, bpm: null, startOffset: 4, karaokeProvider: "Zoom", karaokeUrl: "https://www.youtube.com/watch?v=3sl77lHTfJA" },
 
   { title: "— FILLER —", artist: "Placeholder", performer: "Catherine", genre: "Country", decade: "70s", timesPerformed: 0, duration: 210, bpm: null, karaokeProvider: null, karaokeUrl: null },
   { title: "Believe", artist: "Cher", performer: "Catherine", genre: "Pop", decade: "90s", timesPerformed: 1, duration: 239, bpm: 133, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=s1DWvYZem_o" },
@@ -1984,6 +1985,7 @@ const durationData = {
   "Let It Be Christmas": 265,
   "Mary, Did You Know?": 214,
   "It's the Most Wonderful Time of the Year": 159,
+  "I Just Want to Dance With You": 209,
 };
 uniqueSongs.forEach(s => {
   if (durationData[s.title]) s.duration = durationData[s.title];
@@ -2063,6 +2065,7 @@ const bpmData = {
   "Let It Be Christmas": 65,
   "Mary, Did You Know?": 95,
   "It's the Most Wonderful Time of the Year": 204,
+  "I Just Want to Dance With You": 114,
 };
 uniqueSongs.forEach(s => {
   if (bpmData[s.title]) s.bpm = bpmData[s.title];
