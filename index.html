@@ -249,7 +249,7 @@
 <header>
   <h1>🎤 Three <span>Amigos</span> — Set List Creator</h1>
   <div class="header-right">
-    <div class="version-badge">v<span>1.45</span> &nbsp;·&nbsp; Nov 17, 2026</div>
+    <div class="version-badge">v<span>1.46</span> &nbsp;·&nbsp; Dec 4, 2026</div>
     <div class="performer-pills">
       <span class="pill albert">Albert</span>
       <span class="pill jim">Jim</span>
@@ -296,6 +296,7 @@
           <option value="Folk Rock">Folk Rock</option>
           <option value="Alternative">Alternative</option>
           <option value="Irish / Folk">Irish / Folk</option>
+          <option value="Christmas">Christmas</option>
         </select>
         <select id="filter-decade" onchange="renderLibrary()">
           <option value="">All Decades</option>
@@ -801,7 +802,7 @@ const songs = [
   { title: "Knock Three Times", artist: "Tony Orlando & Dawn", performer: "Shane", genre: "Pop", decade: "70s", timesPerformed: 4, duration: 188, bpm: 124, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=8Z0yvfsN-nw" },
   { title: "I'm Still Standing", artist: "Elton John", performer: "Shane", genre: "80s Pop/Rock", decade: "80s", timesPerformed: 3, duration: 190, bpm: null, karaokeProvider: "Stingray Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=EDB30lQI0EU" },
   { title: "Danny Boy", artist: "Elvis Presley", performer: "Shane", genre: "Irish / Folk", decade: "60s", timesPerformed: 2, duration: 260, bpm: null, startOffset: 6, karaokeProvider: "KaraokeOnVEVO", karaokeUrl: "https://www.youtube.com/watch?v=UPpCEg4Hso0" },
-  { title: "Stuck on You", artist: "Lionel Richie", performer: "Shane", genre: "Pop", decade: "80s", timesPerformed: 1, duration: 207, bpm: null, karaokeProvider: "Sing King", karaokeProvider: "Sing King", karaokeUrl: "https://www.youtube.com/watch?v=s8CszZUic4w" },
+  { title: "Stuck on You", artist: "Lionel Richie", performer: "Shane", genre: "Pop", decade: "80s", timesPerformed: 1, duration: 196, bpm: null, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=fOLL3hUczzY" },
   { title: "Ring of Fire", artist: "Johnny Cash", performer: "Shane", genre: "Country", decade: "60s", timesPerformed: 1, duration: 169, bpm: null, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=QJDI7U4NOZw" },
   { title: "El Paso", artist: "Marty Robbins", performer: "Shane", genre: "Country", decade: "60s", timesPerformed: 1, duration: 274, bpm: null, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=KhIJ7J5WzaY" },
   { title: "What Are You Doing Sunday", artist: "Dawn", performer: "Shane", genre: "Pop", decade: "70s", timesPerformed: 1, duration: 167, bpm: null, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=ayUEXWNXPKU" },
@@ -875,6 +876,7 @@ const songs = [
   { title: "The Great Pretender", artist: "The Platters", performer: "Shane", genre: "Pop", decade: "50s", timesPerformed: 1, duration: 172, bpm: 116, startOffset: 3, karaokeProvider: "Zoom Karaoke Official", karaokeUrl: "https://www.youtube.com/watch?v=0QlnBvbd8zo" },
   { title: "Candle in the Wind", artist: "Elton John", performer: "Shane", genre: "Pop", decade: "70s", timesPerformed: 0, duration: 232, bpm: 126, karaokeProvider: "Stingray Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=uM7J98XFcaI" },
   { title: "The One I Love", artist: "R.E.M.", performer: "Albert", genre: "Rock", decade: "80s", timesPerformed: 1, duration: 216, bpm: 128, startOffset: 5, karaokeProvider: "KaraokeOnVEVO", karaokeUrl: "https://www.youtube.com/watch?v=OxsK-QqVjuM" },
+  { title: "Here Comes Santa Claus", artist: "Elvis Presley", performer: "Albert", genre: "Christmas", decade: "50s", timesPerformed: 0, duration: 129, bpm: null, startOffset: 9, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=14o3FlcRO4E" },
   { title: "Love Grows (Where My Rosemary Goes)", artist: "Edison Lighthouse", performer: "Shane", genre: "Pop", decade: "70s", timesPerformed: 0, duration: 180, bpm: 120, startOffset: 6, karaokeProvider: null, karaokeUrl: "https://www.youtube.com/watch?v=Md_yxOqKYSk" },
 
   { title: "If I Had a Million Dollars", artist: "Barenaked Ladies", performer: "Duet", performerDetail: "Shane & Albert", genre: "Alternative", decade: "90s", timesPerformed: 5, duration: 265, bpm: null, karaokeProvider: "Party Tyme Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=OW_mkZF-RQQ" },
@@ -889,7 +891,11 @@ const songs = [
   { title: "Help!", artist: "The Beatles", performer: "Duet", performerDetail: "All Three", genre: "Classic Rock", decade: "60s", timesPerformed: 0, duration: 153, bpm: null, startOffset: 6, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=syT2eAP08Q0" },
   { title: "Ticket to Ride", artist: "The Beatles", performer: "Duet", performerDetail: "Shane & Albert", genre: "Classic Rock", decade: "60s", timesPerformed: 0, duration: 204, bpm: null, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=L-1yYQfqGq8" },
   { title: "My Own Backyard", artist: "Burton Cummings", performer: "Jim", genre: "Classic Rock", decade: "70s", timesPerformed: 0, duration: 220, bpm: null, karaokeProvider: null, karaokeUrl: null },
+  { title: "Dumas Walker", artist: "The Kentucky Headhunters", performer: "Jim", genre: "Country", decade: "90s", timesPerformed: 0, duration: 187, bpm: null, startOffset: 10, karaokeProvider: "Party Tyme Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=wbErdnwAzxs" },
+  { title: "Baby Likes to Rock It", artist: "The Tractors", performer: "Jim", genre: "Country", decade: "90s", timesPerformed: 0, duration: 234, bpm: null, startOffset: 2, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=s7aO1LUXYMk" },
   { title: "My Own Backyard", artist: "Burton Cummings", performer: "Shane", genre: "Classic Rock", decade: "70s", timesPerformed: 0, duration: 220, bpm: null, karaokeProvider: null, karaokeUrl: null },
+  { title: "Let It Snow", artist: "Dean Martin", performer: "Shane", genre: "Christmas", decade: "50s", timesPerformed: 0, duration: 122, bpm: null, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=a3LH9zet3LI" },
+  { title: "Luckenbach, Texas", artist: "Waylon Jennings", performer: "Shane", genre: "Country", decade: "70s", timesPerformed: 0, duration: 208, bpm: null, startOffset: 11, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=0tLUtKa75Hg" },
 
   { title: "— FILLER —", artist: "Placeholder", performer: "Catherine", genre: "Country", decade: "70s", timesPerformed: 0, duration: 210, bpm: null, karaokeProvider: null, karaokeUrl: null },
   { title: "Believe", artist: "Cher", performer: "Catherine", genre: "Pop", decade: "90s", timesPerformed: 1, duration: 239, bpm: 133, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=s1DWvYZem_o" },
@@ -902,6 +908,7 @@ const songs = [
   { title: "Running Scared", artist: "Roy Orbison", performer: "Duet", performerDetail: "Shane & Catherine", genre: "Pop", decade: "60s", timesPerformed: 0, duration: 132, bpm: null, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=Q9V2zpKRoho" },
   { title: "Summer Nights", artist: "John Travolta & Olivia Newton-John", performer: "Duet", performerDetail: "Shane & Catherine", genre: "Pop", decade: "70s", timesPerformed: 1, duration: 215, bpm: 124, karaokeProvider: "Sing King Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=EVNFbhrJC-o" },
   { title: "Happy Birthday (Acapella)", artist: "Traditional", performer: "Duet", performerDetail: "Group", genre: "Traditional", decade: "", timesPerformed: 1, duration: 20, bpm: null, karaokeProvider: null, karaokeUrl: null },
+  { title: "Peace on Earth / Little Drummer Boy", artist: "Bing Crosby & David Bowie", performer: "Duet", performerDetail: "Shane & Albert", genre: "Christmas", decade: "70s", timesPerformed: 0, duration: 168, bpm: null, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=-kAt26caYMw" },
 ];
 
 // De-duplicate (remove the accidental duplicate "In the Summertime" added as placeholder)
@@ -1951,7 +1958,7 @@ const durationData = {
   "Another Somebody Done Somebody Wrong Song": 215, "Midnight Special": 195,
   "All You Ever Do Is Bring Me Down": 188, "Guess That's Why They Call It the Blues": 309,
   "Quando Quando Quando": 176, "Knock Three Times": 188, "I'm Still Standing": 181,
-  "Danny Boy": 210, "Stuck on You": 207, "Ring of Fire": 156, "El Paso": 299,
+  "Danny Boy": 210, "Stuck on You": 196, "Ring of Fire": 156, "El Paso": 299,
   "What Are You Doing Sunday": 180, "Walk of Life": 222,
   "The Boys in the Bright White Sports Car": 196, "You Might Think": 194,
   "Dancing in the Dark": 242, "Red Red Wine": 187, "Footloose": 229,
@@ -1969,6 +1976,8 @@ const durationData = {
   "I'm Gonna Be (500 Miles)": 210, "Love Me Do": 142, "To All the Girls": 219,
   "You Don't Bring Me Flowers": 217, "I Am a Man of Constant Sorrow": 160,
   "End of the Line": 214,
+  // Dec 4, 2026
+  "Here Comes Santa Claus": 129, "Dumas Walker": 187, "Baby Likes to Rock It": 234, "Let It Snow": 122, "Luckenbach, Texas": 208, "Peace on Earth / Little Drummer Boy": 168,
 };
 uniqueSongs.forEach(s => {
   if (durationData[s.title]) s.duration = durationData[s.title];
@@ -2043,6 +2052,8 @@ const bpmData = {
   "I'm Gonna Be (500 Miles)": 136, "Love Me Do": 140, "To All the Girls": 84,
   "You Don't Bring Me Flowers": 72, "I Am a Man of Constant Sorrow": 138,
   "End of the Line": 138,
+  // Dec 4, 2026
+  "Here Comes Santa Claus": 158, "Dumas Walker": 140, "Baby Likes to Rock It": 160, "Let It Snow": 134, "Luckenbach, Texas": 103, "Peace on Earth / Little Drummer Boy": 72,
 };
 uniqueSongs.forEach(s => {
   if (bpmData[s.title]) s.bpm = bpmData[s.title];
