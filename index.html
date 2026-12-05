@@ -249,7 +249,7 @@
 <header>
   <h1>🎤 Three <span>Amigos</span> — Set List Creator</h1>
   <div class="header-right">
-    <div class="version-badge">v<span>1.53</span> &nbsp;·&nbsp; Dec 4, 2026</div>
+    <div class="version-badge">v<span>1.54</span> &nbsp;·&nbsp; Dec 5, 2026</div>
     <div class="performer-pills">
       <span class="pill albert">Albert</span>
       <span class="pill jim">Jim</span>
@@ -634,6 +634,7 @@ const songs = [
   { title: "Hurt So Good", artist: "John Mellencamp", performer: "Jim", genre: "80s Pop/Rock", decade: "80s", timesPerformed: 5, duration: 231, bpm: null, karaokeProvider: "KaraFun", karaokeUrl: "https://www.youtube.com/watch?v=gbwRIbTmiqw" },
   { title: "Sweet Caroline", artist: "Neil Diamond", performer: "Jim", genre: "Pop", decade: "60s", timesPerformed: 6, duration: 234, bpm: null, startOffset: 8, karaokeProvider: "KaraFun", karaokeUrl: "https://www.youtube.com/watch?v=4Vgstvv3u1M" },
   { title: "Friends in Low Places", artist: "Garth Brooks", performer: "Jim", genre: "Country", decade: "90s", timesPerformed: 4, duration: 254, bpm: null, startOffset: 3, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=yUzq9Q1tPxE" },
+  { title: "The Dance", artist: "Garth Brooks", performer: "Jim", genre: "Country", decade: "90s", timesPerformed: 0, duration: 185, bpm: null, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=zlRlR7XW7c8" },
   { title: "Tennessee Whiskey", artist: "Chris Stapleton", performer: "Jim", genre: "Country", decade: "10s", timesPerformed: 4, duration: 297, bpm: null, startOffset: 3, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=AScdyDHCdSE" },
   { title: "Take Me Home Country Roads", artist: "John Denver", performer: "Jim", genre: "Folk Rock", decade: "70s", timesPerformed: 4, duration: 197, bpm: null, startOffset: 4, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=NzLTH93B620" },
   { title: "I Like It I Love It", artist: "Tim McGraw", performer: "Jim", genre: "Country", decade: "90s", timesPerformed: 4, duration: 206, bpm: null, startOffset: 9, karaokeProvider: "Zoom Karaoke", karaokeUrl: "https://www.youtube.com/watch?v=df6xsFAPUr0" },
@@ -1918,6 +1919,7 @@ function shuffle(arr) {
 // DURATION DATA (seconds — studio recordings)
 // ═══════════════════════════════════════════
 const durationData = {
+  "The Dance": 185,
   // Albert
   "Tempted": 230, "Dance the Night Away": 220, "I Only Want to Be With You": 230,
   "Bad Bad Leroy Brown": 186, "The Breakup Song": 198, "Rock This Town": 202,
@@ -2001,6 +2003,7 @@ uniqueSongs.forEach(s => {
 // BPM DATA (from training knowledge)
 // ═══════════════════════════════════════════
 const bpmData = {
+  "The Dance": 66,
   // Albert
   "Tempted": 116, "Dance the Night Away": 140, "I Only Want to Be With You": 111,
   "Bad Bad Leroy Brown": 160, "The Breakup Song": 138, "Rock This Town": 180,
