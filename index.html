@@ -249,7 +249,7 @@
 <header>
   <h1>🎤 Three <span>Amigos</span> — Set List Creator</h1>
   <div class="header-right">
-    <div class="version-badge">v<span>1.65</span> &nbsp;·&nbsp; Dec 30, 2026</div>
+    <div class="version-badge">v<span>1.66</span> &nbsp;·&nbsp; Dec 30, 2026</div>
     <div class="performer-pills">
       <span class="pill albert">Albert</span>
       <span class="pill jim">Jim</span>
@@ -1637,7 +1637,7 @@ function renderLibrary() {
       <td class="col-provider"><span style="font-size:11px;color:var(--muted)">${s.karaokeProvider || '<span class="tbd">—</span>'}</span></td>
       <td style="text-align:center;padding:8px 6px">${usedInShow.has(s.title)
         ? `<span class="add-lib-btn added" title="Already in setlist">✓</span>`
-        : `<button class="add-lib-btn" onclick="addFromLibrary('${s.title.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')" title="Add to current setlist">＋</button>`
+        : `<button class="add-lib-btn" onclick="addFromLibrary('${s.title.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}','${s.performer}')" title="Add to current setlist">＋</button>`
       }</td>
     </tr>
   `).join('');
@@ -1753,7 +1753,7 @@ function renderSongPicker() {
     const used = usedTitles.has(s.title);
     const dur = s.duration ? fmtDuration(s.duration) : `~${fmtDuration(showAvgSecs)}`;
     const label = s.performer === 'Duet' ? (s.performerDetail || 'Duet') : s.performer;
-    return `<div onclick="${used ? '' : `addSongToSlot('${s.title.replace(/'/g,"\\'")}')` }"
+    return `<div onclick="${used ? '' : `addSongToSlot('${s.title.replace(/'/g,"\\'")}','${s.performer}')` }"
       style="display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:5px;
              border-radius:8px;cursor:${used ? 'default' : 'pointer'};
              background:${used ? 'transparent' : 'var(--surface2)'};
@@ -1771,8 +1771,14 @@ function renderSongPicker() {
   }).join('');
 }
 
-function addSongToSlot(title) {
-  const song = uniqueSongs.find(s => s.title === title);
+// Same title can exist for two singers, so match the singer first; older saved files have no singer
+function findSong(title, performer) {
+  return uniqueSongs.find(s => s.title === title && s.performer === performer)
+      || uniqueSongs.find(s => s.title === title);
+}
+
+function addSongToSlot(title, performer) {
+  const song = findSong(title, performer);
   if (!song) return;
 
   // Use selected slot if it's empty, otherwise next empty slot
@@ -1792,13 +1798,13 @@ function addSongToSlot(title) {
   renderOutline();
 }
 
-function addFromLibrary(title) {
+function addFromLibrary(title, performer) {
   if (!showSlots.length) {
     showTab('generator');
     showToast('Build a Show Outline first — then click ＋ to add songs from the library');
     return;
   }
-  const song = uniqueSongs.find(s => s.title === title);
+  const song = findSong(title, performer);
   if (!song) return;
   const target = showSlots.find(s => !s.song);
   if (!target) { showToast('All slots are filled! Reset or build a longer show.'); return; }
@@ -2299,7 +2305,7 @@ function saveSetlistToStorage() {
       catherine: document.getElementById('p-catherine').checked
     }
   };
-  const slots = showSlots.map(s => ({ setNum: s.setNum, slotNum: s.slotNum, songTitle: s.song ? s.song.title : null }));
+  const slots = showSlots.map(s => ({ setNum: s.setNum, slotNum: s.slotNum, songTitle: s.song ? s.song.title : null, performer: s.song ? s.song.performer : null }));
   localStorage.setItem(SETLIST_STORAGE_KEY, JSON.stringify({ settings, slots, savedAt: new Date().toISOString() }));
 }
 
@@ -2342,7 +2348,7 @@ function resumeSavedSetlist() {
     if (!saved.songTitle) return;
     const slot = showSlots.find(sl => sl.setNum === saved.setNum && sl.slotNum === saved.slotNum);
     if (!slot) return;
-    const song = uniqueSongs.find(sg => sg.title === saved.songTitle);
+    const song = findSong(saved.songTitle, saved.performer);
     if (song) { slot.song = song; restored++; }
   });
   selectedSlotId = showSlots.find(s => !s.song)?.id ?? null;
